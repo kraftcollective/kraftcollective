@@ -465,13 +465,286 @@
   From luminous sun-drenched afternoons filled with laughter to soft-lit evening conversations accompanied by jazz notes and comforting flavours, The Brunch Theory transforms with every hour of the day.
 </p>
 </div>
-<!-- Hero Sized Interior Photograph -->
-<div class="overflow-hidden rounded-3xl shadow-xl aspect-[16/9] lg:aspect-[21/9] bg-stone-300 group cursor-pointer">
-<img alt="Warm architectural restaurant interior at KNK Road" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZLCPy__-PkSyphtIy9MfuVtNvttpxw78YJjwY2ZPz7i-ai4ya8rKtP4VtNimbYUlrggVs6UKBtlCNBnG6T3Vw90Zeecdw0WyIYSrsCJb2fBlfxCHwZ701RYnplm0R91iibBofAIn278mnBwZurm46NkzlmGsVQzdkPM_cQ3bpkXb5SnGblsghcwML2cwMc2EeLVM52zsWxmwvo8q3B8mKrNobIbqGhHcqeFC0pqGB9svRxmL2zzV20Rr22paQAWHqzuJxq3Ley3ypgg">
+
+<!-- BEGIN: KNK Atmosphere Gallery -->
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+
+    <!-- Main Large Image -->
+    <div class="relative md:col-span-2 overflow-hidden rounded-3xl shadow-xl aspect-[16/9] ring-1 ring-black/5">
+        <img src="./ambience-01.webp"
+             alt="Kreate by Kraft KNK main interior"
+             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+             loading="lazy">
+    </div>
+
+    <!-- Two Right Side Images -->
+    <div class="grid grid-cols-2 md:grid-cols-1 md:grid-rows-2 gap-4 lg:gap-5 min-h-0">
+
+        <div class="relative overflow-hidden rounded-3xl shadow-lg aspect-[16/9] md:aspect-auto ring-1 ring-black/5">
+            <img src="./ambience-02.webp"
+                 alt="KNK dining ambience"
+                 class="md:absolute md:inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                 loading="lazy">
+        </div>
+
+        <div class="relative overflow-hidden rounded-3xl shadow-lg aspect-[16/9] md:aspect-auto ring-1 ring-black/5">
+            <img src="./ambience-03.webp"
+                 alt="KNK handcrafted interiors"
+                 class="md:absolute md:inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                 loading="lazy">
+        </div>
+
+    </div>
 </div>
+
+<!-- END: KNK Atmosphere Gallery -->
+
+<!-- View Full Ambience Button -->
+
+<div class="text-center mt-10">
+    <button type="button"
+            onclick="openKnkAmbience()"
+            class="inline-flex items-center gap-3 bg-brand-olive hover:bg-brand-oliveDark text-white text-xs font-semibold uppercase tracking-widest-plus px-8 py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1">
+        View Full Ambience
+        <span aria-hidden="true">→</span>
+    </button>
+</div>
+
 </div>
 </section>
 <!-- END: TheAtmosphere -->
+
+<!-- BEGIN: KNK Full Ambience Popup -->
+
+<style>
+    #knkAmbienceModal {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 92%;
+        max-width: 1150px;
+        max-height: 90vh;
+        max-height: 90dvh;
+        padding: 0;
+        border: none;
+        border-radius: 24px;
+        background: #FAF8F5;
+        overflow: hidden;
+        color: #292929;
+    }
+
+    #knkAmbienceModal[open] {
+        display: flex;
+        flex-direction: column;
+        animation: knkAmbienceFade 0.35s ease;
+    }
+
+    #knkAmbienceModal::backdrop {
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(6px);
+    }
+
+    #knkAmbienceHeader {
+        position: relative;
+        flex-shrink: 0;
+        padding: 26px 60px 22px;
+        text-align: center;
+        background: #FAF8F5;
+        border-bottom: 1px solid #e7e3dc;
+    }
+
+    #knkAmbienceScroll {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 24px;
+    }
+
+    #knkAmbienceImages {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    #knkAmbienceImages img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        display: block;
+        border-radius: 16px;
+    }
+
+    #knkAmbienceClose {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #3E5338;
+        color: white;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s ease;
+    }
+
+    #knkAmbienceClose:hover {
+        background: #293C25;
+    }
+
+    @keyframes knkAmbienceFade {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 640px) {
+
+        #knkAmbienceModal {
+            width: 95%;
+            border-radius: 16px;
+        }
+
+        #knkAmbienceImages {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        #knkAmbienceScroll {
+            padding: 12px;
+        }
+
+        #knkAmbienceImages img {
+            border-radius: 12px;
+        }
+
+        #knkAmbienceHeader {
+            padding: 20px 50px;
+        }
+
+        #knkAmbienceClose {
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #knkAmbienceModal[open] {
+            animation: none;
+        }
+    }
+</style>
+
+<dialog id="knkAmbienceModal"
+        aria-labelledby="knkAmbienceTitle">
+
+    <!-- Popup Header -->
+
+    <div id="knkAmbienceHeader">
+
+        <span class="text-brand-olive text-xs uppercase tracking-widest-plus font-semibold block mb-2">
+            Kreate by Kraft · KNK
+        </span>
+
+        <h2 id="knkAmbienceTitle"
+            class="font-serif text-3xl md:text-4xl text-brand-charcoal">
+            Explore Our Ambience
+        </h2>
+
+        <p class="text-stone-500 text-sm mt-2">
+            A closer look at our spaces, craftsmanship and interiors.
+        </p>
+
+        <button id="knkAmbienceClose"
+                type="button"
+                aria-label="Close ambience gallery"
+                onclick="closeKnkAmbience()">
+            &times;
+        </button>
+
+    </div>
+
+    <!-- Scrollable Image Gallery -->
+
+    <div id="knkAmbienceScroll">
+
+        <div id="knkAmbienceImages">
+
+            <img src="./ambience-01.webp" alt="KNK interior view 1" loading="lazy">
+
+            <img src="./ambience-02.webp" alt="KNK interior view 2" loading="lazy">
+
+            <img src="./ambience-03.webp" alt="KNK interior view 3" loading="lazy">
+
+            <img src="./ambience-04.webp" alt="KNK interior view 4" loading="lazy">
+
+            <img src="./ambience-05.webp" alt="KNK interior view 5" loading="lazy">
+
+            <img src="./ambience-06.webp" alt="KNK interior view 6" loading="lazy">
+
+            <img src="./ambience-07.webp" alt="KNK interior view 7" loading="lazy">
+
+            <img src="./ambience-08.webp" alt="KNK interior view 8" loading="lazy">
+
+            <img src="./ambience-09.webp" alt="KNK interior view 9" loading="lazy">
+
+            <img src="./ambience-10.webp" alt="KNK interior view 10" loading="lazy">
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<script>
+    const knkAmbienceModal =
+        document.getElementById('knkAmbienceModal');
+
+    let knkPreviousOverflow = '';
+
+    function openKnkAmbience() {
+        if (knkAmbienceModal.open) return;
+
+        knkPreviousOverflow = document.body.style.overflow;
+        knkAmbienceModal.showModal();
+        document.body.style.overflow = 'hidden';
+
+        document.getElementById('knkAmbienceScroll').scrollTop = 0;
+    }
+
+    function closeKnkAmbience() {
+        knkAmbienceModal.close();
+    }
+
+    knkAmbienceModal.addEventListener('close', function () {
+        document.body.style.overflow = knkPreviousOverflow;
+    });
+
+    knkAmbienceModal.addEventListener('click', function (event) {
+        if (event.target === knkAmbienceModal) {
+            closeKnkAmbience();
+        }
+    });
+</script>
+
+<!-- END: KNK Full Ambience Popup -->
+
 <!-- BEGIN: VisualChronicle -->
 <section class="py-16 bg-[#FAF8F5] reveal-on-scroll revealed" id="gallery" style="scroll-margin-top: 100px;">
 <div class="max-w-7xl mx-auto px-6 lg:px-12">
