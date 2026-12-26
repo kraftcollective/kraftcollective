@@ -416,11 +416,59 @@
 <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-brand-charcoal font-normal mb-6">Slow Down. Stay A Little Longer.</h2>
 <p class="text-stone-600 font-light text-base lg:text-lg leading-relaxed">Designed by Kraft Studio, our East Coast Road retreat seamlessly blends open-air coastal pavilions, rustling palms, and sun-dappled verandas for leisurely days.</p>
 </div>
-<!-- Hero Sized Interior Photograph -->
-<div class="overflow-hidden rounded-3xl shadow-xl aspect-[16/9] lg:aspect-[21/9] bg-stone-300 ring-1 ring-black/5">
-<img alt="Kreate by Kraft ECR open-air garden and coastal pavilions" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP4m4rY2sxTlBpEkEphlotwXstMvQgvc1KHUABltRnrwzY2G8Ywt4_wwlHM4WcElZafVF2G5yvJIlmBzbfkCS-XCep8bdN7VhW_5W1u-S52W9Wb_CvJSsAO0XGqzgPGD3SHEMwhH25hlYG6z8IzkiEkiNp-DtSobRS2uGlYPfbOl_xg5Ozszt6xJMfV6nN4it2z4U221MSVAQJNzgbbMioL4fjmgpr9HXkvN7YZ9Y5LM3XCyipKO-i_xIUpyBvh8Bu0BLlQdDCU4QYKg"/>
+
+<!-- BEGIN: ECR Atmosphere Gallery -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+
+  <!-- Large Main Image -->
+  <div class="relative md:col-span-2 overflow-hidden rounded-3xl shadow-xl aspect-[16/9] ring-1 ring-black/5">
+
+    <img id="ecrAtmosphereMain"
+      src="./DSC08145.webp"
+      alt="Kreate by Kraft ECR dining interior"
+      class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+      loading="lazy" />
+
+    <!-- Image Switcher -->
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 bg-black/30 rounded-full px-3 py-2">
+
+      <button type="button"
+        aria-label="First interior view"
+        class="w-3 h-3 rounded-full bg-white"
+        onclick="document.getElementById('ecrAtmosphereMain').src='./DSC08145.webp'">
+      </button>
+
+      <button type="button"
+        aria-label="Second interior view"
+        class="w-3 h-3 rounded-full bg-white/60 hover:bg-white"
+        onclick="document.getElementById('ecrAtmosphereMain').src='./DSC08150.webp'">
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Right Side Images -->
+  <div class="grid grid-cols-2 md:grid-cols-1 md:grid-rows-2 gap-4 lg:gap-5 min-h-0">
+
+    <div class="relative overflow-hidden rounded-3xl shadow-lg aspect-[16/9] md:aspect-auto ring-1 ring-black/5">
+      <img src="./DSC08156.webp"
+        alt="ECR interior artwork and seating"
+        class="md:absolute md:inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+        loading="lazy" />
+    </div>
+
+    <div class="relative overflow-hidden rounded-3xl shadow-lg aspect-[16/9] md:aspect-auto ring-1 ring-black/5">
+      <img src="./DSC08139.webp"
+        alt="ECR restaurant ambience"
+        class="md:absolute md:inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+        loading="lazy" />
+    </div>
+
+  </div>
+
 </div>
-</div>
+<!-- END: ECR Atmosphere Gallery -->
+
 </section>
 <!-- END: TheAtmosphere -->
 <!-- BEGIN: VisualChronicle -->
