@@ -524,23 +524,24 @@
     padding: 24px;
 }
 
+
 #ecrAmbienceImages {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+    align-items: start;
 }
 
 #ecrAmbienceImages img {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
     border-radius: 16px;
 }
 
-#ecrAmbienceImages img:first-child,
-#ecrAmbienceImages img:last-child {
-    grid-column: 1 / -1;
-}
 
 @keyframes ambienceFade {
     from {
