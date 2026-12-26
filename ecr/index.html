@@ -469,8 +469,221 @@
 </div>
 <!-- END: ECR Atmosphere Gallery -->
 
+<!-- View Full Ambience Button -->
+<div class="text-center mt-10">
+    <button type="button"
+        id="ecrAmbienceOpen"
+        class="inline-flex items-center gap-3
+        bg-brand-olive text-white text-xs
+        font-semibold uppercase tracking-widest-plus
+        px-8 py-4 rounded-full
+        transition-all duration-300 shadow-md
+        hover:shadow-lg hover:-translate-y-1">
+
+        View Full Ambience
+        <span>→</span>
+
+    </button>
+</div>
+
 </section>
 <!-- END: TheAtmosphere -->
+    
+<!-- ECR Full Ambience Popup -->
+
+<style>
+#ecrAmbienceModal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 92%;
+    max-width: 1150px;
+    max-height: 90dvh;
+    padding: 0;
+    border: none;
+    border-radius: 24px;
+    background: #FAF8F5;
+    overflow: hidden;
+}
+
+#ecrAmbienceModal[open] {
+    display: flex;
+    flex-direction: column;
+    animation: ambienceFade 0.35s ease;
+}
+
+#ecrAmbienceModal::backdrop {
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+}
+
+#ecrAmbienceScroll {
+    overflow-y: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+    padding: 24px;
+}
+
+#ecrAmbienceImages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 18px;
+}
+
+#ecrAmbienceImages img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+}
+
+#ecrAmbienceImages img:first-child,
+#ecrAmbienceImages img:last-child {
+    grid-column: 1 / -1;
+}
+
+@keyframes ambienceFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 640px) {
+    #ecrAmbienceModal {
+        width: 95%;
+        border-radius: 16px;
+    }
+
+    #ecrAmbienceImages {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #ecrAmbienceScroll {
+        padding: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #ecrAmbienceModal[open] {
+        animation: none;
+    }
+}
+</style>
+
+<dialog id="ecrAmbienceModal"
+        aria-labelledby="ecrAmbienceTitle">
+
+    <div class="relative text-center px-12 py-6
+                border-b border-stone-200">
+
+        <button type="button"
+            id="ecrAmbienceClose"
+            aria-label="Close ambience gallery"
+            autofocus
+            class="absolute top-4 right-4 w-10 h-10
+            rounded-full bg-brand-olive text-white
+            text-2xl">
+            &times;
+        </button>
+
+        <p class="text-brand-olive text-xs uppercase
+                  tracking-widest mb-3">
+            Kreate by Kraft · ECR
+        </p>
+
+        <h2 id="ecrAmbienceTitle"
+            class="font-serif text-3xl md:text-4xl
+                   text-brand-charcoal">
+            A Glimpse Into Our Space
+        </h2>
+
+        <p class="text-sm text-stone-500 mt-3">
+            Explore our ambience and crafted interiors.
+        </p>
+
+    </div>
+
+    <div id="ecrAmbienceScroll">
+
+        <div id="ecrAmbienceImages"></div>
+
+        <p class="text-center text-xs text-stone-500
+                  mt-8 mb-4 uppercase tracking-widest">
+            Kreate by Kraft · East Coast Road
+        </p>
+
+    </div>
+
+</dialog>
+
+<script>
+(function () {
+
+    const modal = document.getElementById('ecrAmbienceModal');
+    const gallery = document.getElementById('ecrAmbienceImages');
+    const openButton = document.getElementById('ecrAmbienceOpen');
+    const closeButton = document.getElementById('ecrAmbienceClose');
+
+    const photos = [
+        '09', '03', '06', '07', '02',
+        '05', '10', '04', '01', '08'
+    ];
+
+    let previousOverflow = '';
+
+    openButton.addEventListener('click', function () {
+
+        if (!gallery.children.length) {
+
+            photos.forEach(function (number) {
+
+                const img = document.createElement('img');
+
+                img.src = '/ecr/ambience-' + number + '.webp';
+                img.alt = 'Kreate by Kraft ECR ambience ' + number;
+                img.loading = 'lazy';
+
+                gallery.appendChild(img);
+
+            });
+        }
+
+        previousOverflow = document.body.style.overflow;
+
+        modal.showModal();
+
+        document.body.style.overflow = 'hidden';
+
+        document.getElementById('ecrAmbienceScroll').scrollTop = 0;
+
+    });
+
+    closeButton.addEventListener('click', function () {
+        modal.close();
+    });
+
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            modal.close();
+        }
+    });
+
+    modal.addEventListener('close', function () {
+        document.body.style.overflow = previousOverflow;
+        openButton.focus();
+    });
+
+})();
+</script>
+
+<!-- END: ECR Full Ambience Popup -->
+
 <!-- BEGIN: VisualChronicle -->
 <section class="py-16 bg-[#FAF8F5] reveal-on-scroll is-visible" id="gallery" style="scroll-margin-top: 100px;">
 <div class="max-w-7xl mx-auto px-6 lg:px-12">
