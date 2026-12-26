@@ -539,10 +539,380 @@
 <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-brand-charcoal font-normal mb-6">Where Ideas Meet, Conversations Begin.</h2>
 <p class="text-stone-600 font-light text-base lg:text-lg leading-relaxed">Designed by Kraft Studio, our Nandanam sanctuary blends raw tactile textures with refined luxury, acoustic wood panelling, and abundant natural sunlight from arched glass facades.</p>
 </div>
-<!-- Hero Sized Interior Photograph -->
-<div class="overflow-hidden rounded-3xl shadow-xl aspect-[16/9] lg:aspect-[21/9] bg-stone-300 ring-1 ring-black/5">
-<img alt="Kreate by Kraft Nandanam architectural cafe and workspace interior" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPygsbd8MQIja1fdMfLbeTDCFlEP_6uhWeZoWSJRJ70PFkQvGPlKbUIW6N-TlIqK5gNNPcgXKr4T643MiBlM0EMf_wOYca9l8uhwXMJGSuXfzMHFU_dtuh9LoLbGxSCGcWZAMzsS9Koymxkk-gr7L8HPM19_u832rKCbO7GsrFyxvDn9SPrfTxdfSG8QPlAoKZF3XFM01dfZ8pn8BhkhJ1SQa1v0QMBoUGZ1Lt4bnMjAkY5lDHai2cfziwVkG-mGfGPQPzmCRssc6VSA">
+
+<!-- BEGIN: NANDANAM ATMOSPHERE GALLERY -->
+
+<style>
+#nandanamAtmosphereGrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+}
+
+.nandanam-main-photo,
+.nandanam-side-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+.nandanam-main-photo {
+    aspect-ratio: 16 / 9;
+}
+
+.nandanam-side-photos {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0,1fr));
+    gap: 18px;
+}
+
+#nandanamAtmosphereGrid img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+#nandanamAtmosphereGrid img:hover {
+    transform: scale(1.05);
+}
+
+/* POPUP DESIGN */
+
+#nandanamAmbienceModal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 92%;
+    max-width: 1150px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 0;
+    border: none;
+    border-radius: 24px;
+    background: #FAF8F5;
+    overflow: hidden;
+}
+
+#nandanamAmbienceModal[open] {
+    display: flex;
+    flex-direction: column;
+    animation: nandanamFade 0.35s ease;
+}
+
+#nandanamAmbienceModal::backdrop {
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+}
+
+#nandanamAmbienceScroll {
+    overflow-y: auto;
+    min-height: 0;
+    padding: 24px;
+    overscroll-behavior: contain;
+}
+
+#nandanamAmbienceImages {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+#nandanamAmbienceImages img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+@keyframes nandanamFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 767px) {
+
+    #nandanamAtmosphereGrid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .nandanam-side-photos {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-rows: auto;
+        gap: 12px;
+    }
+
+    .nandanam-side-photo {
+        aspect-ratio: 16 / 9;
+        border-radius: 14px;
+    }
+
+    .nandanam-main-photo {
+        border-radius: 18px;
+    }
+
+    #nandanamAmbienceModal {
+        width: 95%;
+        border-radius: 16px;
+    }
+
+    #nandanamAmbienceImages {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #nandanamAmbienceScroll {
+        padding: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #nandanamAmbienceModal[open] {
+        animation: none;
+    }
+
+    #nandanamAtmosphereGrid img {
+        transition: none;
+    }
+
+    #nandanamAtmosphereGrid img:hover {
+        transform: none;
+    }
+}
+</style>
+
+<!-- MAIN THREE IMAGES -->
+
+<div id="nandanamAtmosphereGrid">
+
+    <div class="nandanam-main-photo">
+        <img
+            src="/nandanam/ambience-07.webp"
+            alt="Nandanam panoramic interior"
+            loading="lazy">
+    </div>
+
+    <div class="nandanam-side-photos">
+
+        <div class="nandanam-side-photo">
+            <img
+                src="/nandanam/ambience-05.webp"
+                alt="Nandanam mezzanine dining"
+                loading="lazy">
+        </div>
+
+        <div class="nandanam-side-photo">
+            <img
+                src="/nandanam/ambience-10.webp"
+                alt="Nandanam exterior night view"
+                loading="lazy">
+        </div>
+
+    </div>
+
 </div>
+
+<!-- VIEW FULL AMBIENCE BUTTON -->
+
+<div class="text-center mt-10">
+
+    <button type="button"
+        id="nandanamAmbienceOpen"
+        class="inline-flex items-center gap-3
+        bg-brand-olive hover:bg-brand-oliveDark
+        text-white text-xs font-semibold uppercase
+        tracking-widest-plus px-8 py-4 rounded-full
+        transition-all duration-300 shadow-md
+        hover:shadow-lg hover:-translate-y-1">
+
+        View Full Ambience
+        <span aria-hidden="true">&rarr;</span>
+
+    </button>
+
+</div>
+
+<!-- FULL AMBIENCE POPUP -->
+
+<dialog id="nandanamAmbienceModal"
+        aria-labelledby="nandanamAmbienceTitle">
+
+    <!-- POPUP HEADER -->
+
+    <div class="relative text-center px-12 py-6
+                border-b border-stone-200 shrink-0">
+
+        <button type="button"
+            id="nandanamAmbienceClose"
+            aria-label="Close ambience gallery"
+            autofocus
+            class="absolute top-3 right-3 w-9 h-9
+            flex items-center justify-center
+            bg-brand-olive text-white rounded-full
+            text-2xl">
+
+            &times;
+
+        </button>
+
+        <span class="text-brand-olive text-xs uppercase
+                     tracking-widest font-semibold block mb-3">
+
+            Kreate by Kraft &bull; Nandanam
+
+        </span>
+
+        <h2 id="nandanamAmbienceTitle"
+            class="font-serif text-3xl md:text-4xl
+                   text-brand-charcoal font-normal">
+
+            A Glimpse Into Our Space
+
+        </h2>
+
+        <p class="text-stone-500 text-sm mt-3">
+
+            Explore our ambience and crafted interiors.
+
+        </p>
+
+    </div>
+
+    <!-- SCROLLABLE IMAGE GALLERY -->
+
+    <div id="nandanamAmbienceScroll">
+
+        <div id="nandanamAmbienceImages"></div>
+
+        <p class="text-center text-xs text-stone-500
+                  uppercase tracking-widest mt-8 mb-4">
+
+            Kreate by Kraft &bull; Nandanam &bull; Chennai
+
+        </p>
+
+    </div>
+
+</dialog>
+
+<script>
+(function () {
+
+    const modal = document.getElementById(
+        'nandanamAmbienceModal'
+    );
+
+    const openButton = document.getElementById(
+        'nandanamAmbienceOpen'
+    );
+
+    const closeButton = document.getElementById(
+        'nandanamAmbienceClose'
+    );
+
+    const gallery = document.getElementById(
+        'nandanamAmbienceImages'
+    );
+
+    const photos = [
+        '07', '06',
+        '03', '04',
+        '05', '08',
+        '02', '01',
+        '09', '10'
+    ];
+
+    let previousOverflow = '';
+
+    openButton.addEventListener('click', function () {
+
+        if (!gallery.children.length) {
+
+            photos.forEach(function (number) {
+
+                const img = document.createElement('img');
+
+                img.src =
+                    '/nandanam/ambience-' + number + '.webp';
+
+                img.alt =
+                    'Kreate by Kraft Nandanam ambience ' + number;
+
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.width = 1000;
+                img.height = 563;
+
+                gallery.appendChild(img);
+
+            });
+
+        }
+
+        previousOverflow = document.body.style.overflow;
+
+        modal.showModal();
+
+        document.body.style.overflow = 'hidden';
+
+        document.getElementById(
+            'nandanamAmbienceScroll'
+        ).scrollTop = 0;
+
+    });
+
+    closeButton.addEventListener('click', function () {
+
+        modal.close();
+
+    });
+
+    modal.addEventListener('click', function (event) {
+
+        if (event.target === modal) {
+
+            const rect = modal.getBoundingClientRect();
+
+            if (
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom
+            ) {
+                modal.close();
+            }
+
+        }
+
+    });
+
+    modal.addEventListener('close', function () {
+
+        document.body.style.overflow = previousOverflow;
+
+        openButton.focus();
+
+    });
+
+})();
+</script>
+
+<!-- END: NANDANAM ATMOSPHERE GALLERY -->
+
 </div>
 </section>
 <!-- END: TheAtmosphere -->
